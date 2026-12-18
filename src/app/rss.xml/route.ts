@@ -1,66 +1,35 @@
-import { NextResponse } from "next/server";
+import { siteConfig } from '@/configs/site.config'
+import { getPosts } from '@/lib/blog'
 
-// Revalidate every 1 hour to keep the feed fresh while remaining cache-friendly
-export const revalidate = 3600;
+export const dynamic = 'force-static'
+
+const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 export async function GET() {
-  const siteUrl = "https://trishit.dev";
+	const { siteUrl } = siteConfig
+	const items = (await getPosts()).map(post => {
+		const link = `${siteUrl}/blog/${post.slug}`
+		return `
+		<item>
+			<title>${escapeXml(post.title)}</title>
+			<link>${link}</link>
+			<guid>${link}</guid>
+			<description>${escapeXml(post.description)}</description>
+			<category>${post.category}</category>
+			<pubDate>${new Date(post.date).toUTCString()}</pubDate>
+		</item>`
+	})
 
-  // Mirror the existing placeholder posts under /app/blog
-  const posts = [
-    {
-      title: "My First Post",
-      link: `${siteUrl}/blog/my-first-post`,
-      description: "This is the first blog post by Trishit Char.",
-      pubDate: new Date("2025-01-15").toUTCString(),
-    },
-    {
-      title: "My Second Post",
-      link: `${siteUrl}/blog/my-second-post`,
-      description: "Another blog post sharing insights on development.",
-      pubDate: new Date("2025-02-12").toUTCString(),
-    },
-    {
-      title: "My Third Post",
-      link: `${siteUrl}/blog/my-third-post`,
-      description: "Learning journey and experiences in coding.",
-      pubDate: new Date("2025-03-18").toUTCString(),
-    },
-    {
-      title: "My Fourth Post",
-      link: `${siteUrl}/blog/my-fourth-post`,
-      description: "Sharing thoughts on projects and technology.",
-      pubDate: new Date("2025-04-10").toUTCString(),
-    },
-  ];
+	const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Trishit Char's Blog</title>
+		<link>${siteUrl}/blog</link>
+		<description>Life updates, memories and technical writing by Trishit Char.</description>
+		<language>en</language>
+		<atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />${items.join('')}
+	</channel>
+</rss>`
 
-  const rss = `<?xml version="1.0" encoding="UTF-8" ?>
-  <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-    <channel>
-      <title>Trishit.dev Blog (Trishit Char)</title>
-      <link>${siteUrl}</link>
-      <description>Latest posts by Trishit Char (Trishit) on web development and projects.</description>
-      <language>en-us</language>
-      <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
-      <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-      ${posts
-        .map(
-          (post) => `
-        <item>
-          <title>${post.title}</title>
-          <link>${post.link}</link>
-          <description>${post.description}</description>
-          <pubDate>${post.pubDate}</pubDate>
-          <guid>${post.link}</guid>
-        </item>`
-        )
-        .join("")}
-    </channel>
-  </rss>`;
-
-  return new NextResponse(rss, {
-    headers: {
-      "Content-Type": "application/rss+xml",
-    },
-  });
+	return new Response(rss, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } })
 }

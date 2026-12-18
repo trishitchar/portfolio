@@ -4,7 +4,18 @@ import { useState } from "react";
 import AnimatedLink from "./AnimatedLink";
 import { Menu, X } from "lucide-react";
 
-export default function RightSide() {
+const LINKS = [
+    { href: "/", label: "Home", color: "var(--nav-accent-1)" },
+    { href: "/experience", label: "Experience", color: "var(--nav-accent-2)" },
+    { href: "/projects", label: "Projects", color: "var(--nav-accent-3)" },
+    { href: "/blog", label: "Blog", color: "var(--link)" },
+    { href: "/life", label: "Life", color: "var(--nav-accent-5)" },
+    { href: "/contact", label: "Contact", color: "var(--nav-accent-4)" },
+    { href: "/faq", label: "FAQ", color: "var(--nav-accent-5)" },
+];
+
+export default function RightSide({ showLife }: { showLife: boolean }) {
+    const links = LINKS.filter(({ href }) => showLife || href !== "/life");
     const [isOpen, setIsOpen] = useState(false);
     const [isPressed, setIsPressed] = useState(false);
 
@@ -19,16 +30,14 @@ export default function RightSide() {
     return (
         <>
             {/* Desktop Navigation - always visible */}
-            <nav className="hidden md:flex md:flex-col md:items-end font-mono text-sm uppercase text-foreground font-semibold">
-                <AnimatedLink href="/" hoverColor="var(--nav-accent-1)">Home</AnimatedLink>
-                <AnimatedLink href="/experience" hoverColor="var(--nav-accent-2)">Experience</AnimatedLink>
-                <AnimatedLink href="/projects" hoverColor="var(--nav-accent-3)">Projects</AnimatedLink>
-                <AnimatedLink href="/contact" hoverColor="var(--nav-accent-4)">Contact</AnimatedLink>
-                <AnimatedLink href="/faq" hoverColor="var(--nav-accent-5)">FAQ</AnimatedLink>
+            <nav className="hidden lg:flex lg:flex-col lg:items-end font-mono text-sm uppercase text-foreground font-semibold">
+                {links.map(({ href, label, color }) => (
+                    <AnimatedLink key={href} href={href} hoverColor={color}>{label}</AnimatedLink>
+                ))}
             </nav>
 
             {/* Mobile: Minimal hamburger that matches site aesthetic */}
-            <div className="md:hidden">
+            <div className="lg:hidden">
                 <button
                     onClick={toggleMenu}
                     className="p-2 text-foreground hover:text-primary transition-colors"
@@ -41,20 +50,21 @@ export default function RightSide() {
                 {/* Mobile dropdown - positioned below the button, right-aligned */}
                 {isOpen && (
                     <nav className="absolute right-0 top-full mt-2 py-3 px-4 bg-background border border-border shadow-lg min-w-[140px] flex flex-col items-end gap-2 font-mono text-sm uppercase text-foreground font-semibold whitespace-nowrap">
-                        <AnimatedLink href="/" hoverColor="var(--nav-accent-1)" onClick={closeMenu}>Home</AnimatedLink>
-                        <AnimatedLink href="/experience" hoverColor="var(--nav-accent-2)" onClick={closeMenu}>Experience</AnimatedLink>
-                        <AnimatedLink href="/projects" hoverColor="var(--nav-accent-3)" onClick={closeMenu}>Projects</AnimatedLink>
-                        <AnimatedLink href="/contact" hoverColor="var(--nav-accent-4)" onClick={closeMenu}>Contact</AnimatedLink>
-                        <AnimatedLink href="/faq" hoverColor="var(--nav-accent-5)" onClick={closeMenu}>FAQ</AnimatedLink>
+                        {links.map(({ href, label, color }) => (
+                            <AnimatedLink key={href} href={href} hoverColor={color} onClick={closeMenu}>{label}</AnimatedLink>
+                        ))}
                     </nav>
                 )}
             </div>
             {/* Bottom-right emblem */}
-            <div className="fixed bottom-1 right-1 sm:right-1 md:-bottom-6 md:-right-4 z-50 flex flex-col items-end hover:cursor-pointer">
+            <div className="fixed bottom-1 right-1 sm:right-1 min-[90rem]:-bottom-6 min-[90rem]:-right-4 z-50 flex flex-col items-end hover:cursor-pointer">
                 <img
-                    src="/trishit.png"
+                    src="/trishit-small.webp"
+                    width={480}
+                    height={480}
+                    loading="lazy"
                     alt="site emblem"
-                    className="hidden md:block mt-2 w-60 h-60 rounded-md shadow-md object-cover transition-transform duration-150"
+                    className="hidden lg:block mt-2 w-28 h-28 min-[90rem]:w-60 min-[90rem]:h-60 rounded-md shadow-md object-cover transition-transform duration-150"
                     style={{
                         transform: isPressed ? "scaleY(0.92) translateY(12px)" : "scaleY(1) translateY(0)",
                     }}

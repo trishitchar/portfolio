@@ -12,14 +12,14 @@
 //         "Trishit availability",
 //     ],
 //     alternates: {
-//         canonical: "https://trishit.dev/faq",
+//         canonical: "https://www.trishit.dev/faq",
 //     },
 //     openGraph: {
 //         title: "FAQ - Frequently Asked Questions | Trishit Char",
 //         description: "Get answers to common questions about Trishit Char - Full-Stack Developer.",
-//         url: "https://trishit.dev/faq",
+//         url: "https://www.trishit.dev/faq",
 //         siteName: "Trishit Char Portfolio",
-//         images: [{ url: "https://trishit.dev/opengraph-image.png", width: 1200, height: 630, alt: "Trishit Char FAQ" }],
+//         images: [{ url: "https://www.trishit.dev/opengraph-image.png", width: 1200, height: 630, alt: "Trishit Char FAQ" }],
 //         locale: "en_US",
 //         type: "website",
 //     },
@@ -29,14 +29,14 @@
 //         creator: "@trishitchar",
 //         title: "FAQ - Trishit Char",
 //         description: "Common questions about Trishit Char - Full-Stack Developer",
-//         images: ["https://trishit.dev/opengraph-image.png"],
+//         images: ["https://www.trishit.dev/opengraph-image.png"],
 //     },
 // };
 
 import Link from "next/link";
 
 
-const faqs = [
+export const faqs = [
     {
         question: "Is Trishit Char available for work?",
         answer: "Yes! I'm currently open for freelance projects, contract work, and full-time opportunities. Feel free to reach out via email or schedule a call to discuss your project requirements."
@@ -51,7 +51,7 @@ const faqs = [
     },
     {
         question: "What is Trishit's professional experience?",
-        answer: "I have 1.5+ years of professional experience working at Revmaxx and Tecosys, where I built production-grade applications serving 10,000+ users. I've reduced system failures by 75% and improved user engagement by 30% through my work."
+        answer: "I have 2+ years of professional experience working at Revmaxx and Tecosys, where I built production-grade applications serving 10,000+ users. I've reduced system failures by 75% and improved user engagement by 30% through my work."
     },
 ];
 
@@ -59,7 +59,7 @@ export default function FAQ() {
     return (
         <div className="p-4 md:p-8" itemScope itemType="https://schema.org/FAQPage">
             <header className="mb-6 md:mb-8">
-                <h2 className="text-2xl md:text-4xl font-bold mb-2">Frequently Asked Questions</h2>
+                <h1 className="text-2xl md:text-4xl font-bold mb-2">Frequently Asked Questions</h1>
                 <p className="text-muted-foreground text-sm md:text-base">
                     Common questions about Trishit Char (Trishit) - Full-Stack Developer
                 </p>

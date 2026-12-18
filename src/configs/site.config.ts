@@ -4,7 +4,7 @@ export const siteConfig: Site = {
 	name: 'trishit.dev',
 	title: 'Trishit Char | Full-Stack Developer, Programmer, Engineer',
 	description:
-		"Hi, I'm Trishit Char (Trishit) - A full stack developer with over two years of professional experience. I build web, mobile, desktop, server, and applied AI projects. Specializing in React, Next.js, TypeScript, Node.js, and AI integration. View my portfolio at trishit.dev to see projects like AI-flix and TcharGram. Available for freelance and full-time opportunities.",
+		"Hi, I'm Trishit Char (Trishit) - A full stack developer with 2+ years of professional experience. I build web, mobile, desktop, server, and applied AI projects. Specializing in React, Next.js, TypeScript, Node.js, and AI integration. View my portfolio at trishit.dev to see projects like AI-flix and TcharGram. Available for freelance and full-time opportunities.",
 	keywords: [
 		'Trishit',
 		'Trishit Char',
@@ -53,13 +53,8 @@ export const siteConfig: Site = {
 		'Trishit Char AI-flix',
 		'Trishit Char TcharGram',
 	],
-	siteUrl: 'https://trishit.dev',
-	creator: { name: 'Trishit Char', url: 'https://trishit.dev' },
-	ogImage: 'https://trishit.dev/opengraph-image.png',
-	links: { 
-		x: 'https://x.com/trishitchar', 
-		github: 'https://github.com/trishitchar',
-		linkedin: 'https://linkedin.com/in/trishitchar',
-		twitter: 'https://twitter.com/trishitchar',
-	},
+	siteUrl: 'https://www.trishit.dev',
+	creator: { name: 'Trishit Char', url: 'https://www.trishit.dev' },
+	ogImage: 'https://www.trishit.dev/opengraph-image.png',
+	links: { x: 'https://x.com/trishitchar', github: 'https://github.com/trishitchar', linkedin: 'https://linkedin.com/in/trishitchar', twitter: 'https://twitter.com/trishitchar' },
 }

@@ -1,27 +1,17 @@
 import type { MetadataRoute } from 'next'
+import { siteConfig } from '@/configs/site.config'
+
+// Crawlers that put sites into AI answers. "*" already allows them, but their docs ask for a named rule
+const AI_SEARCH = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User']
+// Crawlers that collect text for AI models
+const AI_TRAINING = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot']
 
 export default function robots(): MetadataRoute.Robots {
 	return {
 		rules: [
-			// AI Crawlers for training and indexing
-			{ userAgent: 'GPTBot', allow: '/' }, // OpenAI
-			{ userAgent: 'ChatGPT-User', allow: '/' }, // OpenAI ChatGPT
-			{ userAgent: 'Google-Extended', allow: '/' }, // Google Gemini & AI experiments
-			{ userAgent: 'ClaudeBot', allow: '/' }, // Anthropic Claude
-			{ userAgent: 'CCBot', allow: '/' }, // Common Crawl (used by many LLMs)
-			{ userAgent: 'anthropic-ai', allow: '/' }, // Anthropic
-			{ userAgent: 'PerplexityBot', allow: '/' }, // Perplexity AI
-			{ userAgent: 'Applebot-Extended', allow: '/' }, // Apple Intelligence
-			{ userAgent: 'cohere-ai', allow: '/' }, // Cohere
-			
-			// Traditional search engines
-			{ userAgent: 'Googlebot', allow: '/', crawlDelay: 2 },
-			{ userAgent: 'Bingbot', allow: '/', crawlDelay: 2 },
-			
-			// General rule
-			{ userAgent: '*', allow: '/', disallow: ['/private/', '/admin/'] },
+			{ userAgent: '*', allow: '/' },
+			{ userAgent: [...AI_SEARCH, ...AI_TRAINING], allow: '/' },
 		],
-		sitemap: 'https://trishit.dev/sitemap.xml',
-		host: 'https://trishit.dev',
+		sitemap: `${siteConfig.siteUrl}/sitemap.xml`,
 	}
 }

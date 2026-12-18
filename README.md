@@ -1,67 +1,32 @@
-# Trishit Char - Portfolio
+# Trishit Char
 
-Personal portfolio website built with Next.js 16, React 19, and TypeScript.
+Full stack developer from West Bengal, India, with 2+ years of experience building AI-powered applications and scalable web solutions.
 
-**Live:** [trishit.dev](https://trishit.dev)
+This is the code for my portfolio and blog: **[trishit.dev](https://www.trishit.dev)**
 
-## About
+## Work
 
-Full Stack Developer with 2 years building AI-powered applications and scalable web solutions. Proficient in React.js, Node.js, and AWS cloud services. Reduced system failures by 75% and improved user engagement by 30% across production apps serving 10,000+ users.
+- **RevMaxx**, Full Stack Developer (Nov 2024 to Nov 2025): audio upload pipeline, AI output quality, admin panel and Chrome extension
+- **Tecosys**, Full Stack Developer (May 2024 to Oct 2024): chatbot widget SDK and CRM platform
 
-## Tech Stack
+## Projects
 
-**Frontend:** React, Next.js, TypeScript, TailwindCSS, ShadCN UI, Framer Motion
+- **[AI-flix](https://github.com/trishitchar/AI-flix)**: movie site with AI search, built with React, Node.js, MongoDB and Gemini
+- **[TcharGram](https://github.com/trishitchar/TcharGram)**: social network with real-time chat, built with the MERN stack and WebSockets
 
-**Backend:** Express.js, Node.js, NestJS, Hono.js
+## Built with
 
-**Database:** MongoDB, MariaDB, PostgreSQL
+Next.js, React, TypeScript, Tailwind CSS and Keystatic.
 
-**DevOps:** Docker, AWS (EC2, S3), Vercel
-
-## Featured Projects
-
-### AI-flix
-GPT-integrated movie platform with real-time TMDB data. Provides instant access to 10,000+ film titles with AI-driven search. Improved user retention by 25%.
-
-**Stack:** Gemini, React, Tailwind CSS, Node.js, Express.js, MongoDB, JWT
-
-**Repo:** [github.com/trishitchar/AI-flix](https://github.com/trishitchar/AI-flix)
-
-### TcharGram
-Full-stack social networking platform with real-time notifications and chat via WebSockets. Decreased user drop-off by 30% during registration.
-
-**Stack:** MERN, TypeScript, WebSockets, Cloudinary, ShadCN UI
-
-**Repo:** [github.com/trishitchar/TcharGram](https://github.com/trishitchar/TcharGram)
-
-## Experience
-
-**Full Stack Developer @ RevMaxx** (Nov 2024 - Present)
-- Upgraded to multipart upload pipeline using Node.js and AWS S3, reducing audio failure rates by 75%
-- Designed complete front-end architecture from scratch using React
-- Implemented prompt engineering techniques improving AI output accuracy by 30%
-- Built admin panel with real-time data visualization using ReCharts
-
-**Full Stack Developer @ Tecosys** (May 2024 - Oct 2024)
-- Deployed embeddable chatbot widget SDK compiled into standalone JS bundle
-- Built CRM lead management platform with Google Calendar integration
-- Optimized website performance with SSR, decreasing load times by 20%
-
-## Education
-
-**B.Tech, Computer Science** - HETC (2021 - 2025)
-- CGPA: 8.7 / 10
-
-## Running Locally
+## Run it
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
+To write a post, open http://localhost:3000/keystatic. The editor only works locally. Untick **Draft**, save, then push to publish.
+
 ## Contact
 
-- Email: trishitchar@gmail.com
-- Twitter: [@trishitchar](https://twitter.com/trishitchar)
-- GitHub: [trishitchar](https://github.com/trishitchar)
-- LinkedIn: [trishitchar](https://linkedin.com/in/trishitchar)
+[trishitchar@gmail.com](mailto:trishitchar@gmail.com) · [LinkedIn](https://linkedin.com/in/trishitchar) · [GitHub](https://github.com/trishitchar) · [X](https://x.com/trishitchar)
