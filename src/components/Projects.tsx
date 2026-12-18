@@ -1,6 +1,6 @@
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
-import ImageLink from "@/components/site/ImageLink";
+import ZoomImage from "@/components/site/ZoomImage";
 
 // TODO: Uncomment when converting to route-based page (/projects)
 // import type { Metadata } from "next";
@@ -136,9 +136,9 @@ export default function Projects() {
 								</p>
 							</div>
 
-							{/* Right: Image, opens in a new tab */}
+							{/* Right: Image, opens large on the page */}
 							<div className="flex items-center">
-								<ImageLink src={project.image} alt={project.imageAlt} width={1536} height={1024} sizes="(min-width: 1024px) 360px, 100vw" />
+								<ZoomImage src={project.image} alt={project.imageAlt} width={1536} height={1024} sizes="(min-width: 1024px) 360px, 100vw" />
 							</div>
 						</div>
 
