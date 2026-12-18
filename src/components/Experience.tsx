@@ -36,7 +36,7 @@
 //     },
 // };
 
-import ImageLink from "@/components/site/ImageLink";
+import ZoomImage from "@/components/site/ZoomImage";
 
 type ExperienceItem = {
     period: string;
@@ -202,8 +202,8 @@ export default function Experience() {
                                             ))}
                                         </div>
                                     )}
-                                    {/* Full image, opens in a new tab */}
-                                    <ImageLink src={exp.image} alt={`${exp.company}: what I built, the tech stack and the results`} width={1536} height={1024} sizes="(min-width: 1024px) 360px, 100vw" />
+                                    {/* Full image, opens large on the page */}
+                                    <ZoomImage src={exp.image} alt={`${exp.company}: what I built, the tech stack and the results`} width={1536} height={1024} sizes="(min-width: 1024px) 360px, 100vw" />
                                 </div>
                             )}
                         </div>

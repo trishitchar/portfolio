@@ -453,3 +453,8 @@
 .scene-fade {
   mask-image: linear-gradient(transparent, #000 45%);
 }
+
+/* Keep the page still behind an enlarged image */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
