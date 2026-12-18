@@ -40,7 +40,8 @@ export default function ZoomImage({ src, alt, width, height, sizes }: Props) {
 						Close
 					</button>
 				</div>
-				<Image src={src} alt={alt} width={width} height={height} sizes="95vw" className="h-auto max-h-[calc(100dvh-6rem)] w-auto max-w-[95vw]" />
+				{/* A set width fills the screen on sharp displays too, and stops the buttons jumping as the image loads */}
+				<Image src={src} alt={alt} width={width} height={height} sizes="95vw" style={{ width: `min(95vw, ${width}px, (100dvh - 6rem) * ${width / height})` }} className="h-auto" />
 			</dialog>
 		</>
 	)
