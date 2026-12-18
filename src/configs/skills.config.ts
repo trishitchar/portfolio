@@ -21,7 +21,7 @@ export const skillsConfig = [
 			'Playwright',
 		],
 	},
-	{ category: 'Backend', technologies: [ 'Express.js', 'Hono.js', 'NestJS', 'Go',] },
+	{ category: 'Backend', technologies: ['Express.js', 'Hono.js', 'NestJS', 'Go'] },
 	{ category: 'Database', technologies: ['MongoDB', 'MySQL', 'PostgreSQL', 'MariaDB', 'Redis', 'SQLite'] },
 	{ category: 'Mobile', technologies: ['React Native', 'Expo'] },
 	{ category: 'Javascript runtime', technologies: ['Node.js', 'Bun', 'Deno', 'Edge runtime (Vercel)', 'CF Worker'] },

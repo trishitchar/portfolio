@@ -3,16 +3,15 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import { GlobalClickListener } from "@/components/GlobalClickListener";
-import Link from "next/link";
-import RightSide from "@/components/RightSide";
+import SiteShell from "@/components/site/SiteShell";
+import { getLife } from "@/lib/life";
 
-const siteUrl = "https://trishit.dev";
+const siteUrl = "https://www.trishit.dev";
 const siteName = "Trishit Char Portfolio";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: siteName, template: "%s | " + siteName },
+  title: siteName,
   description:
     "Trishit Char (Trishit) - Official portfolio at trishit.dev. Full-Stack Developer specializing in React, TypeScript, Next.js, Node.js, and AI integration. Explore projects by Trishit including AI-flix and TcharGram. Available for freelance and full-time opportunities.",
   keywords: [
@@ -89,7 +88,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -105,20 +104,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <GlobalClickListener />
-          <Link href={'/'} aria-label="Trishit Char Home">
-            <h1 className="fixed top-3 left-3 sm:left-4 md:top-5 md:left-5 z-50 text-xs sm:text-sm md:text-base font-light hover:cursor-pointer hover:underline font-mono" itemProp="name">
-              Trishit Char
-            </h1>
-          </Link>
-          {/* middle render children */}
-          <div className="h-full px-2 sm:px-4 pt-14 sm:pt-16 md:pt-4 max-w-6xl mx-auto">
-            {children}
-          </div>
-          {/* Navigation - fixed top right on all sizes */}
-          <div className="fixed right-2 sm:right-4 top-3 md:right-5 md:top-5 z-50 flex flex-col items-end">
-            <RightSide />
-          </div>
+          <SiteShell showLife={Boolean(await getLife())}>{children}</SiteShell>
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
@@ -175,12 +161,6 @@ export default function RootLayout({
                   sameAs: "https://www.hetc.ac.in",
                 }
               ],
-              worksFor: [
-                {
-                  "@type": "Organization",
-                  name: "Revmaxx",
-                }
-              ],
             }),
           }}
         />
@@ -204,54 +184,11 @@ export default function RootLayout({
                 "@type": "SearchAction",
                 target: {
                   "@type": "EntryPoint",
-                  urlTemplate: `${siteUrl}/#projects`
+                  urlTemplate: `${siteUrl}/blog?q={search_term_string}`
                 },
                 "query-input": "required name=search_term_string"
               },
               inLanguage: "en-US",
-            }),
-          }}
-        />
-
-        {/* Structured Data: BreadcrumbList */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: "Home",
-                  item: siteUrl,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: "Experience",
-                  item: `${siteUrl}/experience`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: "Projects",
-                  item: `${siteUrl}/projects`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 4,
-                  name: "Contact",
-                  item: `${siteUrl}/contact`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 5,
-                  name: "FAQ",
-                  item: `${siteUrl}/faq`,
-                },
-              ],
             }),
           }}
         />

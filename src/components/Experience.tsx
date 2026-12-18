@@ -15,14 +15,14 @@
 //         "Trishit full stack developer experience",
 //     ],
 //     alternates: {
-//         canonical: "https://trishit.dev/experience",
+//         canonical: "https://www.trishit.dev/experience",
 //     },
 //     openGraph: {
 //         title: "Experience - Trishit Char | Full Stack Developer",
 //         description: "Explore the journey of Trishit Char - from professional roles at Revmaxx and Tecosys to academic milestones at HETC.",
-//         url: "https://trishit.dev/experience",
+//         url: "https://www.trishit.dev/experience",
 //         siteName: "Trishit Char Portfolio",
-//         images: [{ url: "https://trishit.dev/opengraph-image.png", width: 1200, height: 630, alt: "Trishit Char Experience" }],
+//         images: [{ url: "https://www.trishit.dev/opengraph-image.png", width: 1200, height: 630, alt: "Trishit Char Experience" }],
 //         locale: "en_US",
 //         type: "website",
 //     },
@@ -32,11 +32,11 @@
 //         creator: "@trishitchar",
 //         title: "Experience - Trishit Char",
 //         description: "Professional and academic journey of Trishit Char - Full Stack Developer.",
-//         images: ["https://trishit.dev/opengraph-image.png"],
+//         images: ["https://www.trishit.dev/opengraph-image.png"],
 //     },
 // };
 
-import Image from "next/image";
+import ImageLink from "@/components/site/ImageLink";
 
 type ExperienceItem = {
     period: string;
@@ -69,7 +69,7 @@ function getDuration(startDateStr: string, endDateStr?: string | null): string {
     return parts.length > 0 ? parts.join(', ') : 'Less than a month';
 }
 
-const EXPERIENCES: ExperienceItem[] = [
+export const EXPERIENCES: ExperienceItem[] = [
     {
         period: "Nov 2024 - Nov 2025",
         duration: getDuration('2024-11-01', '2025-11-01'),
@@ -115,7 +115,7 @@ export default function Experience() {
         <div className="p-4 md:p-8" itemScope itemType="https://schema.org/Person">
             <meta itemProp="name" content="Trishit Char" />
             <meta itemProp="alternateName" content="Trishit" />
-            <meta itemProp="url" content="https://trishit.dev" />
+            <meta itemProp="url" content="https://www.trishit.dev" />
 
             <header className="mb-6 md:mb-8">
                 <h1 className="text-2xl md:text-4xl font-bold mb-2">Professional Experience</h1>
@@ -188,7 +188,7 @@ export default function Experience() {
 
                             {/* Right: Tech stack + image stacked */}
                             {exp.image && (
-                                <div className="hidden lg:flex flex-col gap-3 justify-center">
+                                <div className="flex flex-col gap-3 justify-center">
                                     {/* Tech stack above image */}
                                     {exp.techStack && (
                                         <div className="flex flex-wrap gap-1.5">
@@ -202,17 +202,8 @@ export default function Experience() {
                                             ))}
                                         </div>
                                     )}
-                                    {/* Full image, no crop */}
-                                    <div className="w-full rounded-lg overflow-hidden border border-grid">
-                                        <Image
-                                            src={exp.image}
-                                            alt={`${exp.company} preview`}
-                                            width={720}
-                                            height={405}
-                                            className="w-full h-auto"
-                                            sizes="360px"
-                                        />
-                                    </div>
+                                    {/* Full image, opens in a new tab */}
+                                    <ImageLink src={exp.image} alt={`${exp.company}: what I built, the tech stack and the results`} width={1536} height={1024} sizes="(min-width: 1024px) 360px, 100vw" />
                                 </div>
                             )}
                         </div>
@@ -232,9 +223,8 @@ export default function Experience() {
                         "@type": "Person",
                         name: "Trishit Char",
                         alternateName: "Trishit",
-                        url: "https://trishit.dev",
+                        url: "https://www.trishit.dev",
                         jobTitle: "Full Stack Developer",
-                        worksFor: [{ "@type": "Organization", name: "Revmaxx" }],
                         alumniOf: [{ "@type": "CollegeOrUniversity", name: "HETC", sameAs: "https://www.hetc.ac.in" }],
                     }),
                 }}

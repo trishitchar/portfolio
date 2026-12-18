@@ -1,5 +1,6 @@
-import { GitHubLogoIcon, ExternalLinkIcon } from "@radix-ui/react-icons";
+import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
+import ImageLink from "@/components/site/ImageLink";
 
 // TODO: Uncomment when converting to route-based page (/projects)
 // import type { Metadata } from "next";
@@ -17,14 +18,14 @@ import Link from "next/link";
 //         "Trishit full stack projects",
 //     ],
 //     alternates: {
-//         canonical: "https://trishit.dev/projects",
+//         canonical: "https://www.trishit.dev/projects",
 //     },
 //     openGraph: {
 //         title: "Projects by Trishit Char | Full-Stack Developer",
 //         description: "Showcasing innovative projects by Trishit Char: AI-flix and TcharGram.",
-//         url: "https://trishit.dev/projects",
+//         url: "https://www.trishit.dev/projects",
 //         siteName: "Trishit Char Portfolio",
-//         images: [{ url: "https://trishit.dev/opengraph-image.png", width: 1200, height: 630, alt: "Trishit Char's Projects" }],
+//         images: [{ url: "https://www.trishit.dev/opengraph-image.png", width: 1200, height: 630, alt: "Trishit Char's Projects" }],
 //         locale: "en_US",
 //         type: "website",
 //     },
@@ -34,28 +35,30 @@ import Link from "next/link";
 //         creator: "@trishitchar",
 //         title: "Projects by Trishit Char",
 //         description: "Explore full-stack projects by Trishit including AI-flix and TcharGram",
-//         images: ["https://trishit.dev/opengraph-image.png"],
+//         images: ["https://www.trishit.dev/opengraph-image.png"],
 //     },
 // };
 
-const projectsData = [
+export const projectsData = [
 	{
 		id: "ai-flix",
+		image: "/projects/ai-flix-cover.webp",
+		imageAlt: "AI-flix browse page with rows of movies",
 		name: "AI-flix: GPT Integrated Movie Website",
 		description: "Constructed a full-stack movie platform integrating an AI-driven search engine and fetching real-time data from TMDB API, enhancing user engagement by providing instant access to over 10,000 film titles. Improved user retention by 25% through enhanced onboarding and interactive features. Mobile app (React Native) with CMS in progress.",
 		techStack: ["Gemini", "React", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT", "Bcrypt", "TMDB"],
 		githubUrl: "https://github.com/trishitchar/AI-flix",
-		liveUrl: "https://github.com/trishitchar/AI-flix",
 		author: "Trishit Char",
 		datePublished: "2024-01-15",
 	},
 	{
 		id: "tchargram",
+		image: "/projects/tchargram-cover.webp",
+		imageAlt: "TcharGram profile page with a photo grid",
 		name: "TcharGram: Social Networking Platform",
 		description: "Constructed a full-stack social networking site with a focus on user experience using React and Express.js, leading to a streamlined onboarding process that decreased user drop-off by 30% during registration. Applied real-time features including notification and chatting functionality using WebSockets, and integrated Cloudinary for efficient media storage and management.",
 		techStack: ["MERN stack", "TypeScript", "WebSockets", "Cloudinary", "Shadcn UI"],
 		githubUrl: "https://github.com/trishitchar/TcharGram",
-		liveUrl: "https://github.com/trishitchar/TcharGram",
 		author: "Trishit Char",
 		datePublished: "2024-03-20",
 	}
@@ -85,9 +88,9 @@ export default function Projects() {
 						<meta itemProp="position" content={String(index + 1)} />
 						<meta itemProp="author" content={project.author} />
 						<meta itemProp="datePublished" content={project.datePublished} />
-						<meta itemProp="url" content={project.liveUrl} />
+						<meta itemProp="url" content={project.githubUrl} />
 
-						<div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4 md:gap-6 p-4 md:p-6">
+						<div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-4 md:gap-6 p-4 md:p-6">
 							{/* Left: Content */}
 							<div>
 								{/* Project Header */}
@@ -112,16 +115,6 @@ export default function Projects() {
 											<GitHubLogoIcon className="w-4 h-4" />
 											<span className="hidden sm:inline">GitHub</span>
 										</Link>
-										<Link
-											href={project.liveUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="flex items-center gap-1 px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground bg-surface border border-grid rounded-sm transition-colors"
-											aria-label={`View live demo of ${project.name}`}
-										>
-											<ExternalLinkIcon className="w-4 h-4" />
-											<span className="hidden sm:inline">Demo</span>
-										</Link>
 									</div>
 								</div>
 
@@ -143,11 +136,9 @@ export default function Projects() {
 								</p>
 							</div>
 
-							{/* Right: Image placeholder */}
-							<div className="hidden lg:flex items-center justify-center">
-								<div className="w-full h-full min-h-[200px] bg-surface rounded-lg border border-dashed border-grid flex items-center justify-center text-muted-foreground text-sm">
-									<span>Preview</span>
-								</div>
+							{/* Right: Image, opens in a new tab */}
+							<div className="flex items-center">
+								<ImageLink src={project.image} alt={project.imageAlt} width={1536} height={1024} sizes="(min-width: 1024px) 360px, 100vw" />
 							</div>
 						</div>
 

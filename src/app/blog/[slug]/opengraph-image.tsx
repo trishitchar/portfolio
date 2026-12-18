@@ -1,31 +1,35 @@
-import { ImageResponse } from "next/og";
+import { notFound } from 'next/navigation'
+import { ImageResponse } from 'next/og'
+import sharp from 'sharp'
+import { getPost, getPosts, publicFile } from '@/lib/blog'
 
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const size = { width: 1200, height: 630 }
+export const contentType = 'image/png'
+export const alt = 'Blog post by Trishit Char'
+export const dynamicParams = false
 
-export default function OGImage({ params }: { params: { slug: string } }) {
-  const title = decodeURIComponent(params.slug.replace(/-/g, " "));
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          height: "100%",
-          width: "100%",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          justifyContent: "center",
-          background: "#0b0b0b",
-          color: "#ffffff",
-          padding: "64px",
-          fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu",
-        }}
-      >
-        <div style={{ fontSize: 48, opacity: 0.85 }}>Blog • Trishit.dev</div>
-        <div style={{ fontSize: 72, fontWeight: 800, marginTop: 8 }}>{title}</div>
-        <div style={{ fontSize: 36, marginTop: 12, color: "#b0b0b0" }}>by Trishit Char</div>
-      </div>
-    ),
-    { ...size }
-  );
+export async function generateStaticParams() {
+	return (await getPosts()).map(({ slug }) => ({ slug }))
+}
+
+export default async function OGImage({ params }: { params: Promise<{ slug: string }> }) {
+	const post = await getPost((await params).slug)
+	if (!post) notFound()
+
+	const cover = post.cover?.startsWith('/') && (await sharp(publicFile(post.cover)).rotate().resize(480, 630, { fit: 'cover' }).jpeg().toBuffer())
+
+	return new ImageResponse(
+		<div style={{ width: '100%', height: '100%', display: 'flex', background: '#0b0b0b', color: '#ffffff' }}>
+			<div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 64 }}>
+				<div style={{ fontSize: 32, color: '#E49366' }}>trishit.dev/blog</div>
+				<div style={{ fontSize: post.title.length > 50 ? 52 : 68, marginTop: 16, lineHeight: 1.15 }}>{post.title}</div>
+				<div style={{ fontSize: 32, marginTop: 24, color: '#b0b0b0' }}>by Trishit Char</div>
+			</div>
+			{cover && (
+				// biome-ignore lint/performance/noImgElement: ImageResponse only supports plain img
+				<img src={`data:image/jpeg;base64,${cover.toString('base64')}`} alt="" width={480} height={630} />
+			)}
+		</div>,
+		size
+	)
 }

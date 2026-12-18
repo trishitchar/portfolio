@@ -58,15 +58,15 @@ export default function Hero() {
 				<div>
 					<h1 className="mb-3 md:mb-4 leading-tight">
 						<span className="inline lg:block text-sm lg:text-xs font-mono text-muted-foreground mr-1 lg:mr-0 lg:mb-1">hey, I'm</span>
-						<span className="text-xl sm:text-2xl lg:text-5xl xl:text-6xl font-black text-neutral-700 dark:text-neutral-100" itemProp="name">
+						<span className="rise text-xl sm:text-2xl lg:text-5xl xl:text-6xl font-black text-neutral-700 dark:text-neutral-100" itemProp="name">
 							Tr<ThemeI mode="light" />sh<ThemeI mode="dark" />t
 						</span>
 					</h1>
 					<p className="text-foreground/80 text-sm md:text-base leading-relaxed mb-4 md:mb-6" itemProp="description">
-						Full Stack Developer with 2 years of professional experience building AI-powered applications, blockchain, and scalable web solutions.
+						Full Stack Developer with <strong className="mark">2+ years</strong> of professional experience building AI-powered applications, blockchain, and scalable web solutions.
 <br></br>
-						Proficient in React.js, Node.js, and AWS cloud services. Reduced system failures by 75% and
-						improved user engagement by 30% across production apps serving 10,000+ users.
+						Proficient in React.js, Node.js, and AWS cloud services. Reduced system failures by <strong className="mark">75%</strong> and
+						improved user engagement by <strong className="mark">30%</strong> across production apps serving <strong className="mark">10,000+ users</strong>.
 					</p>
 
 					{/* CTA Buttons - Responsive */}
@@ -105,7 +105,7 @@ export default function Hero() {
 
 			{/* Contact Info - Hidden but available for SEO */}
 			<meta itemProp="email" content="trishitchar@gmail.com" />
-			<meta itemProp="url" content="https://trishit.dev" />
+			<meta itemProp="url" content="https://www.trishit.dev" />
 			<meta itemProp="alternateName" content="Trishit" />
 			<meta itemProp="alternateName" content="trishitchar" />
 		</div>

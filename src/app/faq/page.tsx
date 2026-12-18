@@ -17,16 +17,16 @@ export const metadata: Metadata = {
 		"Trishit specialization",
 	],
 	alternates: {
-		canonical: "https://trishit.dev/faq",
+		canonical: "https://www.trishit.dev/faq",
 	},
 	openGraph: {
 		title: "FAQ | Trishit Char - Full-Stack Developer",
 		description: "Frequently Asked Questions about Trishit Char - Full-Stack Developer specializing in React, Next.js, TypeScript, Node.js, and AI integration.",
-		url: "https://trishit.dev/faq",
+		url: "https://www.trishit.dev/faq",
 		siteName: "Trishit Char Portfolio",
 		images: [
 			{
-				url: "https://trishit.dev/opengraph-image.png",
+				url: "https://www.trishit.dev/opengraph-image.png",
 				width: 1200,
 				height: 630,
 				alt: "Trishit Char - FAQ",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 		creator: "@trishitchar",
 		title: "FAQ | Trishit Char Portfolio",
 		description: "Frequently Asked Questions about Trishit - Full-Stack Developer & AI specialist",
-		images: ["https://trishit.dev/opengraph-image.png"],
+		images: ["https://www.trishit.dev/opengraph-image.png"],
 	},
 };
 

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -409,4 +410,46 @@
   background: oklch(0.6 0.15 200);
   bottom: 20%;
   right: -5%;
+}
+
+/* Hand-drawn underline. Two images because a background SVG cannot read CSS variables */
+.mark {
+  padding-bottom: 5px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C18 2 34 6 52 4S84 2 99 5' fill='none' stroke='%236f9a22' stroke-width='2.2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 100% / 100% 7px no-repeat;
+}
+
+.dark .mark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C18 2 34 6 52 4S84 2 99 5' fill='none' stroke='%23a9cf3f' stroke-width='2.2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Text animation, CSS only so it costs no JavaScript */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    display: inline-block;
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .mark {
+    animation: draw 0.8s 0.4s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+}
+
+@keyframes draw {
+  from {
+    background-size: 0 7px;
+  }
+}
+
+/* The landscape melts into the page at the top */
+.scene-fade {
+  mask-image: linear-gradient(transparent, #000 45%);
 }

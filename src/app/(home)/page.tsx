@@ -1,5 +1,7 @@
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
+import Explore from "@/components/site/Explore";
+import { getLife } from "@/lib/life";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -18,16 +20,16 @@ export const metadata: Metadata = {
 		"Trishit TypeScript developer",
 	],
 	alternates: {
-		canonical: "https://trishit.dev",
+		canonical: "https://www.trishit.dev",
 	},
 	openGraph: {
 		title: "Trishit Char - Full-Stack Developer Portfolio | Trishit.dev",
 		description: "Trishit Char's (Trishit) official portfolio showcasing expertise in React, Next.js, TypeScript, Node.js, and AI integration.",
-		url: "https://trishit.dev",
+		url: "https://www.trishit.dev",
 		siteName: "Trishit Char Portfolio",
 		images: [
 			{
-				url: "https://trishit.dev/opengraph-image.png",
+				url: "https://www.trishit.dev/opengraph-image.png",
 				width: 1200,
 				height: 630,
 				alt: "Trishit Char - Full-Stack Developer Portfolio",
@@ -42,11 +44,11 @@ export const metadata: Metadata = {
 		creator: "@trishitchar",
 		title: "Trishit Char - Full-Stack Developer Portfolio",
 		description: "Trishit Char's (Trishit) official portfolio at trishit.dev - Full-Stack Developer & AI specialist",
-		images: ["https://trishit.dev/opengraph-image.png"],
+		images: ["https://www.trishit.dev/opengraph-image.png"],
 	},
 };
 
-export default function Home() {
+export default async function Home() {
 	return (
 		<main className="relative overflow-hidden">
 			{/* Gradient orb decorations */}
@@ -66,6 +68,11 @@ export default function Home() {
 				{/* Experience Section */}
 				<section id="experience" className="grid-section">
 					<Experience />
+				</section>
+
+				{/* Links to the rest of the site */}
+				<section id="explore" className="grid-section">
+					<Explore showLife={Boolean(await getLife())} />
 				</section>
 
 				{/* Bottom border */}

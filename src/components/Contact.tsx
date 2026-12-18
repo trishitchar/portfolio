@@ -3,7 +3,7 @@ import { EnvelopeClosedIcon, LinkedInLogoIcon, GitHubLogoIcon, CalendarIcon } fr
 
 // TODO: Uncomment when converting to route-based page (/contact)
 // import type { Metadata } from "next";
-// const siteUrl = "https://trishit.dev";
+// const siteUrl = "https://www.trishit.dev";
 //
 // export const metadata: Metadata = {
 //     title: "Contact Trishit Char | Get in Touch with Trishit",
@@ -72,7 +72,7 @@ export default function Contact() {
   return (
     <div className="p-4 md:p-8" itemScope itemType="https://schema.org/ContactPage">
       <header className="mb-6 md:mb-8">
-        <h2 className="text-2xl md:text-4xl font-bold mb-2">Contact Trishit Char</h2>
+        <h1 className="text-2xl md:text-4xl font-bold mb-2">Contact Trishit Char</h1>
         <p className="text-muted-foreground text-sm md:text-base">
           Get in touch for freelance projects, collaborations, or full-time opportunities.
         </p>
@@ -82,7 +82,7 @@ export default function Contact() {
         <meta itemProp="name" content="Trishit Char" />
         <meta itemProp="alternateName" content="Trishit" />
         <meta itemProp="jobTitle" content="Full-Stack Developer" />
-        <meta itemProp="url" content="https://trishit.dev" />
+        <meta itemProp="url" content="https://www.trishit.dev" />
 
         {/* Contact Grid - Responsive */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-grid">
@@ -126,7 +126,7 @@ export default function Contact() {
               name: "Trishit Char",
               alternateName: ["Trishit", "trishitchar"],
               email: "trishitchar@gmail.com",
-              url: "https://trishit.dev",
+              url: "https://www.trishit.dev",
               sameAs: [
                 "https://linkedin.com/in/trishitchar",
                 "https://github.com/trishitchar",
