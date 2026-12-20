@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Rss } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/lib/button-variants'
+import { cn } from '@/lib/utils'
 import { skillsConfig } from '@/configs/skills.config'
 import { ThemeI } from './theme/theme-i'
 import { socialLinks } from '@/configs/social.config'
@@ -37,18 +38,20 @@ export default function Hero() {
 
 				{/* Right Side Controls - Always visible, responsive sizing */}
 				<div className="flex items-center gap-1 order-1 sm:order-2 w-full sm:w-auto justify-end">
-					<Button variant="ghost" size="sm" className="font-mono text-xs h-8 px-2 sm:px-3" asChild>
-						<Link href="/Trishit Char Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download Trishit Char's Resume">
-							<span className="hidden xs:inline">Resume/CV</span>
-							<span className="xs:hidden">Resume/CV</span>
-						</Link>
-					</Button>
-					<Button size="icon" variant="ghost" className="h-8 w-8" asChild>
-						<Link href="/rss.xml" aria-label="Subscribe to Trishit Char's RSS feed">
-							<Rss size={16} />
-							<span className="sr-only">RSS feed</span>
-						</Link>
-					</Button>
+					<Link
+						href="/Trishit Char Resume.pdf"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Download Trishit Char's Resume"
+						className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'font-mono text-xs h-8 px-2 sm:px-3')}
+					>
+						<span className="hidden xs:inline">Resume/CV</span>
+						<span className="xs:hidden">Resume/CV</span>
+					</Link>
+					<Link href="/rss.xml" aria-label="Subscribe to Trishit Char's RSS feed" className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'h-8 w-8')}>
+						<Rss size={16} />
+						<span className="sr-only">RSS feed</span>
+					</Link>
 				</div>
 			</header>
 
@@ -71,12 +74,12 @@ export default function Hero() {
 
 					{/* CTA Buttons - Responsive */}
 					<div className="flex flex-wrap gap-2 sm:gap-3 mb-6">
-						<Button asChild className="font-mono text-xs sm:text-sm h-9 sm:h-10">
-							<Link href="/contact">Get in touch</Link>
-						</Button>
-						<Button variant="outline" asChild className="font-mono text-xs sm:text-sm h-9 sm:h-10">
-							<Link href="/projects">View work</Link>
-						</Button>
+						<Link href="/contact" className={cn(buttonVariants(), 'font-mono text-xs sm:text-sm h-9 sm:h-10')}>
+							Get in touch
+						</Link>
+						<Link href="/projects" className={cn(buttonVariants({ variant: 'outline' }), 'font-mono text-xs sm:text-sm h-9 sm:h-10')}>
+							View work
+						</Link>
 					</div>
 
 					{/* GitHub Contribution Graph - Lazy loaded */}
